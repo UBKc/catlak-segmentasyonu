@@ -1,0 +1,18 @@
+{
+  "val": {
+    "kutu_map50": 0.8089,
+    "kutu_map50_95": 0.6269,
+    "maske_map50": 0.6642,
+    "maske_map50_95": 0.2254,
+    "maske_precision": 0.7216,
+    "maske_recall": 0.656
+  },
+  "test": {
+    "kutu_map50": 0.7224,
+    "kutu_map50_95": 0.5328,
+    "maske_map50": 0.5909,
+    "maske_map50_95": 0.2083,
+    "maske_precision": 0.7434,
+    "maske_recall": 0.6014
+  }
+}

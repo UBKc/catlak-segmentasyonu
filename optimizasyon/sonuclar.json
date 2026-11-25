@@ -1,0 +1,26 @@
+{
+  "pytorch": {
+    "maske_map50": 0.5909,
+    "maske_map50_95": 0.2083,
+    "cikarim_ms": 146.0,
+    "boyut_mb": 5.77
+  },
+  "onnx_fp32": {
+    "maske_map50": 0.5885,
+    "maske_map50_95": 0.2051,
+    "cikarim_ms": 118.9,
+    "boyut_mb": 11.14
+  },
+  "int8_dinamik": {
+    "maske_map50": 0.5979,
+    "maske_map50_95": 0.2072,
+    "cikarim_ms": 175.6,
+    "boyut_mb": 3.21
+  },
+  "int8_statik": {
+    "maske_map50": 0.566,
+    "maske_map50_95": 0.1903,
+    "cikarim_ms": 70.9,
+    "boyut_mb": 3.44
+  }
+}

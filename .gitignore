@@ -1,0 +1,10 @@
+data/
+runs/
+__pycache__/
+*.pyc
+yolo11n-seg.pt
+yolo11n.pt
+*.cache
+catlak.yaml
+optimizasyon/catlak_fp32.onnx
+optimizasyon/catlak_int8_dinamik.onnx
