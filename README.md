@@ -1,6 +1,6 @@
 # Beton ve Duvar Çatlağı Segmentasyonu
 
-*Crack instance segmentation with YOLO11n-seg on the public-domain Ultralytics crack-seg dataset (4,029 images), trained on my own RTX 3050 Ti. Test: mask mAP50 0.591, pixel IoU 0.636, Dice 0.778. Includes a script that estimates what share of the image is cracked, and an INT8 ONNX version that runs 1.7x faster on CPU.*
+*Crack instance segmentation with YOLO11n-seg on the public-domain Ultralytics crack-seg dataset (4,029 images), trained on my own RTX 3050 Ti. Test: mask mAP50 0.591, pixel IoU 0.636, Dice 0.778. Includes a script that estimates what share of the image is cracked, and an INT8 ONNX version that runs 1.7x faster than FP32 ONNX on CPU.*
 
 Önceki projelerimde sınıflandırma (DermaTrix, atık modeli) ve tespit (plaka, beyin tümörü) yaptım. Bu projede **segmentasyona** geçtim: model çatlağın nerede olduğunu kutuyla göstermekle kalmıyor, şeklini piksel piksel çıkarıyor. Deprem sonrası hasar tespiti, köprü ve yol bakımı gibi işlerde çatlağın sadece varlığı değil boyu ve kalınlığı da önemli, bu yüzden maske gerekiyor.
 
@@ -92,7 +92,15 @@ python catlak_alani.py ornek_klasoru
 python onnx_karsilastir.py
 ```
 
-Ekran kartıyla eğitmek için PyTorch'un CUDA sürümü gerekiyor (`pip install torch --index-url https://download.pytorch.org/whl/cu128`). 4 GB'lık ekran kartında batch 16 sorunsuz çalıştı.
+Ekran kartıyla eğitmek için PyTorch'un CUDA sürümü gerekiyor. Windows'ta bunu `requirements.txt`'ten **önce** kurmak lazım, yoksa pip işlemci sürümünü kuruyor ve sonradan değiştirmiyor:
+
+```
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+```
+
+4 GB'lık ekran kartında batch 16 sorunsuz çalıştı.
+
+Ölçüm ve tahmin betikleri repodaki `model/catlak_yolo11n_seg.pt` dosyasını kullanıyor. Yeni eğitilen modeli ölçmek için, eğitimin sonunda ekrana yazılan klasördeki `weights/best.pt` dosyasını bunun yerine kopyalamak gerekiyor.
 
 ## Lisans
 
